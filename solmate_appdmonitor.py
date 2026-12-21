@@ -64,9 +64,10 @@ def stop_monitoring(iself, sn):
 	entityID = platform + sn
 
 	# if exists, try to set the switch in HA to off
-	# note that this curently does not work because
+	# note that this does not work when HA restarts, because
 	# AD disconnects from HA before running terminate()
-	# we keep it, it may get fixed or I find another practicable solution
+	# AD < 4.6.0:  only the local state in AD changes, which triggers entity_cb and stops esham
+	# AD >= 4.6.0: set_state fails, no state changes and esham continues running
 	entityID = platform + sn
 	if check_if_entity_exists(iself, entityID):
 		set_entity_state(iself, entityID, 'off')
@@ -78,7 +79,13 @@ def check_if_entity_exists(iself, entityID):
 def set_entity_state(iself, entityID, st):
 	# set the state of the entity in HA
 
-	iself.set_state(entityID, state = st)
+	# since AD 4.6.0, set_state raises an error if HA is not reachable or rejects the request,
+	# former versions only logged a warning. this must neither break initialize() nor terminate(),
+	# the latter is called by AD when the connection to HA is already lost.
+	try:
+		iself.set_state(entityID, state = st)
+	except Exception as err:
+		iself.log('AppDaemon: Could not set ' + entityID + ' to ' + st + ': ' + str(err))
 
 def listen_entity(iself, entityID):
 	# create a listener for the event and return the handle
