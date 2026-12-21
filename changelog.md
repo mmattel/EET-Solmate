@@ -16,6 +16,10 @@
   stopped and started via the HA toggle entity.
   - **Changed behavior with Appdaemon 4.6.0:** `esham` continues running when HA restarts. With former
   versions, it was stopped and started again when HA was back.
+  - **Import of `paho-mqtt`:** Appdaemon 4.6.0 imports all Python files of an app on startup. The version of
+  `paho-mqtt` to use was selected when `solmate_mqtt.py` was imported, which needs the `esham` configuration
+  that is not available at that time. This logged the error `Error importing 'solmate_mqtt'` on each
+  Appdaemon start, `esham` itself worked. The selection is now made when the MQTT connection is set up.
 
 ## [7.4.0] 2026.11.01
 

@@ -62,8 +62,7 @@ def connect_solmate():
 def connect_mqtt(api_available):
 	# connect to the mqtt broker
 
-	# IMPORTANT: import the module here because we need to have 'solmate_env' executed first !
-	# if imported in main, the code outside the class in 'solmate_mqtt' will get executed missing data 
+	# note that 'solmate_env' must be executed before initializing the class, because it needs the config
 	import solmate_mqtt as sol_mmqtt
 
 	if sol_utils.merged_config['general_use_mqtt']:
