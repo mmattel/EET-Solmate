@@ -4,6 +4,19 @@
 
 * Future
 
+## [7.4.1] 2026.12.21
+
+* Prepares `esham` for Appdaemon 4.6.0. No configuration changes are required, the fix also works with
+  former Appdaemon versions.
+  - **What changed in Appdaemon:** when Home Assistant is not reachable or rejects the request, `set_state`
+  now raises an error. Up to 4.5.x, it only logged a warning and changed the state locally in Appdaemon.
+  - **What changed in `esham`:** an error when setting the HA toggle entity is now caught and logged.\
+  Why this is important: without this change, each HA restart logs an error traceback when Appdaemon
+  terminates the app. If HA rejects the request when the app starts, `esham` would run, but could not be
+  stopped and started via the HA toggle entity.
+  - **Changed behavior with Appdaemon 4.6.0:** `esham` continues running when HA restarts. With former
+  versions, it was stopped and started again when HA was back.
+
 ## [7.4.0] 2026.11.01
 
 * Prepares `esham` for upcoming Python and library releases. No configuration changes are required.

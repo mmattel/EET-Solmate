@@ -19,11 +19,10 @@ sn = None
 
 # automatically start the app if AD is starting.
 # set to False if you do not want to autostart esham on AD reboot.
-# this has currently NO effect if you run AD as container and you reboot HA,
-# because of a bug in AD which triggers the terminate() call AFTER HA is up again.
-# terminate should trigger when AD disconnects but sadly triggers after reconnect...
-# in that case, you need to manually start esham via the switch in HA that is catched when
-# monitor_app is set to True
+# if you run AD as container and you reboot HA, it depends on the AD version what happens:
+# AD < 4.6.0:  esham is stopped when AD disconnects from HA. it is started again when HA is back,
+#              but only if autostart is True. else start it via the switch in HA (monitor_app = True)
+# AD >= 4.6.0: esham continues running independent of this setting, see solmate_appdmonitor.py
 autostart = True
 
 class Solmate_0(hass.Hass):

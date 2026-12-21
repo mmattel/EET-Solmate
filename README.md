@@ -107,6 +107,7 @@ Before installing `esham`, you must have:
   directly integrate `esham` as app in the appdaemon addon or use a dedicated appdaemon container running
   on a separate host. See the [Appdaemon](./docs/appdaemon.md) documentation for more details.\
   Note that if you want to use Appdaemon version 4.5.x, the minimum required version for `esham` is v7.3.0!
+  For Appdaemon version 4.6.0 or later, `esham` v7.4.1 or later is recommended.
 
 ## Configuration
 
